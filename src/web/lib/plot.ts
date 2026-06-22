@@ -72,12 +72,14 @@ export function buildPlot(table: Table, config: ChartConfig): {
       }
       return;
     }
-    // scatter / line / bar
+    // scatter / line / bar. With no X column, omit x so Plotly auto-indexes
+    // the points (passing an empty array would render nothing).
+    const xs = x ? column(view, x) : null;
     for (const y of yCols) {
       const single = yCols.length === 1;
       data.push({
         ...baseTrace(kind),
-        x: column(view, x),
+        ...(xs ? { x: xs } : {}),
         y: column(view, y),
         name: namePrefix ? (single ? namePrefix : `${namePrefix} · ${y}`) : y,
       });
