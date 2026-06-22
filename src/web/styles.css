@@ -1,13 +1,13 @@
 :root {
-  --bg: #0f1115;
-  --panel: #181b21;
-  --panel-2: #1f232b;
-  --border: #2a2f3a;
-  --text: #e6e8ec;
-  --muted: #9aa3b2;
-  --accent: #4c8bf5;
-  --accent-2: #2f6fe0;
-  --danger: #e5534b;
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --panel-2: #f8fafc;
+  --border: #d9dee6;
+  --text: #1b1f27;
+  --muted: #687385;
+  --accent: #2f6fe0;
+  --accent-2: #2057c0;
+  --danger: #d9342b;
   --radius: 8px;
 }
 
