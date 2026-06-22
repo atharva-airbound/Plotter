@@ -34,29 +34,73 @@ export interface ChartConfig {
   yLog: boolean;
 }
 
-export interface Session {
-  id: number;
-  name: string;
-  createdAt: string;
-  updatedAt: string;
-  table: Table;
-  config: ChartConfig;
-}
-
-/** Payload to create or update a session (no server-managed fields). */
-export interface SessionInput {
-  name: string;
-  table: Table;
-  config: ChartConfig;
-}
-
-/** Summary returned by the list endpoint (without the heavy table payload). */
-export interface SessionSummary {
+/** A saved dataset: the table data, stored once and reusable by many charts. */
+export interface Dataset {
   id: number;
   name: string;
   createdAt: string;
   updatedAt: string;
   rowCount: number;
+  table: Table;
+}
+
+/** Dataset list item (without the heavy table payload). */
+export interface DatasetSummary {
+  id: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  rowCount: number;
+}
+
+/** A saved chart: a plot config attached to a dataset. */
+export interface Chart {
+  id: number;
+  datasetId: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  config: ChartConfig;
+}
+
+export interface ChartSummary {
+  id: number;
+  datasetId: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Create payloads (server fills in ids/timestamps). */
+export interface DatasetInput {
+  name: string;
+  table: Table;
+}
+export interface ChartInput {
+  name: string;
+  config: ChartConfig;
+}
+
+/** Partial update payloads. */
+export interface DatasetUpdate {
+  name?: string;
+  table?: Table;
+}
+export interface ChartUpdate {
+  name?: string;
+  config?: ChartConfig;
+}
+
+/**
+ * The live working state, auto-saved so a refresh/restart doesn't lose it.
+ * `datasetId` / `chartId` track what (if anything) is loaded, enabling
+ * in-place "update" instead of always creating duplicates.
+ */
+export interface Draft {
+  table: Table | null;
+  config: ChartConfig | null;
+  datasetId: number | null;
+  chartId: number | null;
 }
 
 export function defaultConfig(columns: string[]): ChartConfig {

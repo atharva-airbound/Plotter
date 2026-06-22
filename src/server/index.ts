@@ -3,8 +3,10 @@ import { Hono } from "hono";
 import { logger } from "hono/logger";
 import { HOST, IS_DEV, PORT, WEB_DIST, ensureDirs } from "./env.ts";
 import { listParsers } from "./parsers/registry.ts";
+import { chartsRoute } from "./routes/charts.ts";
+import { datasetsRoute } from "./routes/datasets.ts";
+import { draftRoute } from "./routes/draft.ts";
 import { parseRoute } from "./routes/parse.ts";
-import { sessionsRoute } from "./routes/sessions.ts";
 import { uploadRoute } from "./routes/upload.ts";
 
 ensureDirs();
@@ -16,7 +18,9 @@ const api = new Hono();
 api.get("/health", (c) => c.json({ ok: true, parsers: listParsers() }));
 api.route("/parse", parseRoute);
 api.route("/upload", uploadRoute);
-api.route("/sessions", sessionsRoute);
+api.route("/datasets", datasetsRoute);
+api.route("/charts", chartsRoute);
+api.route("/draft", draftRoute);
 app.route("/api", api);
 
 // Serve the built web app (production). In dev, Vite serves the frontend and

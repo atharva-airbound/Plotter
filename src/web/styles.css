@@ -147,3 +147,16 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .session-item .name { flex: 1; cursor: pointer; }
 .session-item .name:hover { color: var(--accent); }
 .session-item .meta { font-size: 11px; color: var(--muted); }
+.session-item.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+button.icon {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  padding: 4px 7px; line-height: 1;
+}
+button.icon:hover { background: var(--border); color: var(--text); }
+
+.lib-heading {
+  margin: 4px 0 6px; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.6px; color: var(--muted);
+}
+.lib-sep { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
