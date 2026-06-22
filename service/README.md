@@ -17,8 +17,8 @@ The script will:
 
 1. Locate `bun` (must be on PATH — install from https://bun.sh).
 2. Install NSSM via `winget install NSSM.NSSM` if it isn't already present.
-   - If winget just installed it, you may need to **open a new shell** so PATH
-     refreshes, then re-run the script.
+   The script locates `nssm.exe` directly under winget's install folder, so it
+   works even in an elevated shell that hasn't picked up winget's PATH entry.
 3. Run `bun install` and `bun run build`.
 4. Register and start the `Plotter` service (auto-start, auto-restart).
 

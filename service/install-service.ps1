@@ -37,13 +37,36 @@ if (-not $bun) {
 Write-Host "Using bun: $bun"
 
 # --- Ensure NSSM -------------------------------------------------------------
-$nssm = (Get-Command nssm -ErrorAction SilentlyContinue)?.Source
+# Resolve nssm.exe without relying on PATH: an elevated shell often doesn't
+# inherit the user's WinGet "Links" PATH entry where winget installs shims.
+function Resolve-Nssm {
+  $cmd = (Get-Command nssm -ErrorAction SilentlyContinue)?.Source
+  if ($cmd) { return $cmd }
+
+  $arch = if ([Environment]::Is64BitOperatingSystem) { "win64" } else { "win32" }
+  $roots = @(
+    (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages"),
+    (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Links"),
+    $env:ProgramFiles,
+    ${env:ProgramFiles(x86)}
+  ) | Where-Object { $_ -and (Test-Path $_) }
+
+  foreach ($root in $roots) {
+    $found = Get-ChildItem -Path $root -Recurse -Filter "nssm.exe" -ErrorAction SilentlyContinue |
+      Sort-Object { $_.FullName -notmatch [regex]::Escape("\$arch\") } |
+      Select-Object -First 1
+    if ($found) { return $found.FullName }
+  }
+  return $null
+}
+
+$nssm = Resolve-Nssm
 if (-not $nssm) {
   Write-Host "NSSM not found; attempting 'winget install NSSM.NSSM'..."
   winget install --id NSSM.NSSM --accept-source-agreements --accept-package-agreements
-  $nssm = (Get-Command nssm -ErrorAction SilentlyContinue)?.Source
+  $nssm = Resolve-Nssm
   if (-not $nssm) {
-    throw "NSSM still not on PATH. Open a new shell (so PATH refreshes) and re-run, or install NSSM manually from https://nssm.cc"
+    throw "NSSM could not be located after install. Install it manually from https://nssm.cc and re-run."
   }
 }
 Write-Host "Using nssm: $nssm"
