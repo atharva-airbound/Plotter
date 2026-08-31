@@ -99,14 +99,17 @@ export function buildPlot(table: Table, config: ChartConfig): {
     plot_bgcolor: "rgba(0,0,0,0)",
     font: { color: "#1b1f27" },
     xaxis: {
-      title: { text: config.xLabel || x || "" },
+      title: { text: config.xLabel || x || "", standoff: 8 },
       type: config.xLog ? "log" : undefined,
       gridcolor: "#e2e6ec",
+      // Grow the margin to fit long tick labels instead of clipping them.
+      automargin: true,
     },
     yaxis: {
-      title: { text: config.yLabel || yCols.join(", ") },
+      title: { text: config.yLabel || yCols.join(", "), standoff: 8 },
       type: config.yLog ? "log" : undefined,
       gridcolor: "#e2e6ec",
+      automargin: true,
     },
     legend: { orientation: "h" },
     barmode: kind === "bar" ? "group" : undefined,
